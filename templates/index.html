@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Builder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Custom PC Builder</p>
+      <h1>Build a compatible PC spec sheet</h1>
+      <p class="subtitle">Choose a category, select parts from your PostgreSQL database, then copy or download the finished build.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="builder-card">
+      <h2>Choose your parts</h2>
+
+      <label for="category">Build category</label>
+      <select id="category">
+        <option value="">Select category</option>
+        <option value="AAA">AAA Gaming</option>
+        <option value="Esports">Esports</option>
+        <option value="Workstation">Workstation</option>
+      </select>
+
+      <div class="grid">
+        <div>
+          <label for="cpu">CPU</label>
+          <select id="cpu" disabled></select>
+        </div>
+        <div>
+          <label for="motherboard">Motherboard</label>
+          <select id="motherboard" disabled></select>
+        </div>
+        <div>
+          <label for="gpu">GPU</label>
+          <select id="gpu" disabled></select>
+        </div>
+        <div>
+          <label for="ram">RAM</label>
+          <select id="ram" disabled></select>
+        </div>
+        <div>
+          <label for="ssd">SSD</label>
+          <select id="ssd" disabled></select>
+        </div>
+        <div>
+          <label for="psu">PSU</label>
+          <select id="psu" disabled></select>
+        </div>
+      </div>
+    </section>
+
+    <aside class="summary-card">
+      <div class="summary-top">
+        <h2>Spec sheet</h2>
+        <span id="status" class="status neutral">Incomplete</span>
+      </div>
+
+      <div id="messages"></div>
+      <div id="spec-list" class="spec-list empty">Select parts to generate your spec sheet.</div>
+
+      <div class="totals">
+        <div><span>Total price</span><strong id="total-price">€0.00</strong></div>
+        <div><span>Estimated power draw</span><strong id="power-draw">0W</strong></div>
+        <div><span>Recommended PSU</span><strong id="recommended-psu">0W</strong></div>
+      </div>
+
+      <div class="actions">
+        <button id="copy-btn" disabled>Copy spec sheet</button>
+        <button id="download-btn" disabled>Download .txt</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
